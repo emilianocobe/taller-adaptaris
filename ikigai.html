@@ -21,7 +21,12 @@ button{cursor:pointer;touch-action:manipulation}
 .bar{height:4px;background:#dfe8e2;max-width:720px;margin:0 auto}
 .bar span{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
 .card{max-width:720px;margin:0 auto;padding:30px 22px 130px;position:relative}
-.mini{width:68px;height:68px;margin:0 0 12px}
+.mini{width:150px;height:150px;margin:0 auto 8px}
+.mini.intro{width:min(340px,86vw);height:auto;margin:0 auto 6px}
+.mini.intro svg{height:auto}
+.ap{opacity:0;transform-box:fill-box;transform-origin:center;animation:ap .8s cubic-bezier(.2,.7,.2,1) forwards}@keyframes ap{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
+.tx{opacity:0;animation:tx .5s ease forwards}@keyframes tx{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ap,.tx{animation:none;opacity:1}}
 .mini svg{width:100%;height:100%;display:block}
 h1{font:400 clamp(34px,7vw,54px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 12px;letter-spacing:.005em}
 .instr{font-size:20px;margin:0 0 22px;color:#24453a;max-width:600px}
@@ -48,7 +53,7 @@ input[type=text]:focus{border-color:var(--teal-d);outline:none;box-shadow:0 0 0 
 .siguiente{display:block;text-align:center;margin-top:18px;color:var(--teal-d);font-weight:700}
 .nube{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--muted);margin-top:18px}
 .nube input{width:20px;height:20px;margin-top:2px;accent-color:var(--coral);flex:none}
-@media(min-width:760px){.card{padding-top:40px}.mini{position:absolute;right:22px;top:36px;width:110px;height:110px}h1,.instr{padding-right:130px}}
+@media(min-width:760px){.card{padding-top:40px}.card.con-esquema .mini{position:absolute;right:16px;top:26px;width:200px;height:200px}.card.con-esquema h1,.card.con-esquema .instr{padding-right:220px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 h1:focus{outline:none}
@@ -142,10 +147,26 @@ function palabrasNube(){const z={love:'love',skill:'skill',need:'need',sustain:'
 const nubeApagada=()=>{try{return localStorage.getItem(NUBE_NO)==='1';}catch(e){return false;}};
 function syncNube(){if(typeof Nube!=='undefined')Nube.programar(nubeApagada()?[]:palabrasNube());}
 
-/* ---------- mini IKIGAI de orientación ---------- */
-function mini(zona){const c=(k,x,y)=>{const on=zona.includes(k);return `<circle cx="${x}" cy="${y}" r="27" fill="${on?COLOR[k]:'#e3e9e5'}" fill-opacity="${on?.85:.7}" stroke="#fff" stroke-width="2"/>`;};
- return `<svg viewBox="0 0 100 100" role="img" aria-label="Ubicación en el IKIGAI">${c('love',50,33)}${c('skill',33,50)}${c('need',67,50)}${c('sustain',50,67)}<circle cx="50" cy="50" r="${zona.includes('center')?9:5}" fill="${zona.includes('center')?'#ff7048':'#09291f'}"/></svg>`;}
-
+/* ---------- esquema orientativo: nombres y zona actual resaltada ---------- */
+const EZ={love:[120,82],skill:[82,120],need:[158,120],sustain:[120,158]};
+const ER=62;
+function etq(t,x,y,on,size){return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial" font-size="${size}" font-weight="${on?700:400}" fill="${on?'#09291f':'#7a8c84'}" letter-spacing=".3">${t}</text>`;}
+function esquema(zona){const par=zona.length===2,cen=zona[0]==='center';
+ const base=Object.entries(EZ).map(([k,[x,y]])=>{const lleno=!par&&zona.includes(k),medio=par&&zona.includes(k);return `<circle cx="${x}" cy="${y}" r="${ER}" fill="${lleno||medio?COLOR[k]:'#dfe6e1'}" fill-opacity="${lleno?.95:medio?.5:.6}" stroke="#fff" stroke-width="2"/>`;}).join('');
+ let lente='';if(par){const [a,b]=zona;const [ax,ay]=EZ[a],[bx,by]=EZ[b];lente=`<clipPath id="lente"><circle cx="${ax}" cy="${ay}" r="${ER}"/></clipPath><circle cx="${bx}" cy="${by}" r="${ER}" fill="#ff7048" fill-opacity=".92" clip-path="url(#lente)"/>`;}
+ const parOn=k=>par&&zona.includes(UNE[k][0])&&zona.includes(UNE[k][1]);
+ const dims=etq('AMÁS',120,45,!par&&zona.includes('love'),11)+etq('BUENO',44,124,!par&&zona.includes('skill'),11)+etq('NECESITA',197,124,!par&&zona.includes('need'),10)+etq('PAGO',120,204,!par&&zona.includes('sustain'),11);
+ const pares=etq('PASIÓN',84,88,parOn('pasion'),8)+etq('MISIÓN',156,88,parOn('mision'),8)+etq('PROFESIÓN',84,157,parOn('profesion'),8)+etq('VOCACIÓN',156,157,parOn('vocacion'),8);
+ const centro=cen?`<circle cx="120" cy="120" r="25" fill="#ff7048" stroke="#fff" stroke-width="2"/><text x="120" y="123" text-anchor="middle" font-family="Arial" font-size="7" font-weight="700" fill="#fff">PROPÓSITO</text>`:`<circle cx="120" cy="120" r="9" fill="#09291f"/>`;
+ return `<svg viewBox="0 0 240 240" role="img" aria-label="Dónde estás en el IKIGAI">${base}${lente}${dims}${pares}${centro}</svg>`;}
+/* ---------- animación de inicio: el IKIGAI se arma círculo a círculo ---------- */
+function introSVG(){const C=[['love',180,128],['skill',128,180],['need',232,180],['sustain',180,232]];const d=t=>`style="animation-delay:${t.toFixed(1)}s"`;
+ const tx=(t,x,y,size,del,col='#09291f',w=700)=>`<text class="tx" ${d(del)} x="${x}" y="${y}" text-anchor="middle" font-family="Arial" font-size="${size}" font-weight="${w}" fill="${col}">${t}</text>`;
+ const circ=C.map(([k,x,y],i)=>`<circle class="ap" ${d(.2+i*.75)} cx="${x}" cy="${y}" r="95" fill="${COLOR[k]}" fill-opacity=".62" stroke="#fff" stroke-width="3"/>`).join('');
+ const nom=tx('LO QUE AMÁS',180,62,12,.55)+tx('EN LO QUE',62,176,11,1.3)+tx('SOS BUENO',62,190,11,1.3)+tx('LO QUE EL MUNDO',298,176,10,2.05)+tx('NECESITA',298,190,11,2.05)+tx('POR LO QUE TE',180,290,11,2.8)+tx('PUEDEN PAGAR',180,304,11,2.8);
+ const par=tx('PASIÓN',127,131,10,3.4,'#3d5a4f',400)+tx('MISIÓN',233,131,10,3.6,'#3d5a4f',400)+tx('PROFESIÓN',127,236,10,3.8,'#3d5a4f',400)+tx('VOCACIÓN',233,236,10,4.0,'#3d5a4f',400);
+ const cen=`<circle class="ap" ${d(4.4)} cx="180" cy="180" r="30" fill="#09291f" stroke="#fff" stroke-width="3"/>`+tx('IKIGAI',180,184,12,4.6,'#ffffff');
+ return `<svg viewBox="0 0 360 360" role="img" aria-label="El IKIGAI: lo que amás, en lo que sos bueno, lo que el mundo necesita y por lo que te pueden pagar; sus cruces pasión, misión, profesión y vocación; y en el centro, tu IKIGAI.">${circ}${nom}${par}${cen}</svg>`;}
 /* ---------- mapa final con lo escrito ---------- */
 function partir(s,max,lin){const w=String(s||'').trim().split(/\s+/);const out=[];let cur='';for(const p of w){if(!p)continue;if((cur+' '+p).trim().length>max){if(cur)out.push(cur);cur=p;}else cur=(cur+' '+p).trim();if(out.length>=lin)break;}if(cur&&out.length<lin)out.push(cur);if(out.length===lin&&w.join(' ').length>out.join(' ').length)out[lin-1]=out[lin-1].replace(/.?$/,'…');return out;}
 function texto(s,x,y,max,lin,size,bold){const ls=partir(s,max,lin);if(!ls.length)return '';const y0=y-(ls.length-1)*size*0.6;return `<text x="${x}" y="${y0}" text-anchor="middle" font-family="Arial" font-size="${size}" ${bold?'font-weight="700"':''} fill="#0d2f25">${ls.map((l,i)=>`<tspan x="${x}" dy="${i?size*1.2:0}">${esc(l)}</tspan>`).join('')}</text>`;}
@@ -167,7 +188,7 @@ async function descargarPNG(){try{const u=URL.createObjectURL(new Blob([imagenSV
 function render(){
  const p=PASOS[paso],cuerpo=$('cuerpo');cuerpo.replaceChildren();
  $('titulo').textContent=p.titulo;$('instr').textContent=p.instr;
- $('mini').innerHTML=p.zona?mini(p.zona):'';$('mini').style.display=p.zona?'':'none';
+ const ini=paso===0;$('mini').className=ini?'mini intro':'mini';$('mini').innerHTML=ini?introSVG():p.zona?esquema(p.zona):'';$('mini').style.display=(ini||p.zona)?'':'none';$('card').classList.toggle('con-esquema',!!p.zona);
  const total=PASOS.length-2;$('count').textContent=paso===0?'':paso===PASOS.length-1?'¡Listo!':`Paso ${paso} de ${total}`;
  $('crumbs').innerHTML=FASES.map((f,i)=>`<span class="${i<p.fase?'hecha':i===p.fase?'actual':''}">${f}</span>`).join('');
  $('barFill').style.width=(paso/(PASOS.length-1)*100)+'%';
@@ -176,10 +197,8 @@ function render(){
  if(paso===0){
   const lab=document.createElement('label');lab.htmlFor='nombre';lab.textContent='Tu nombre o el de tu proyecto (opcional)';lab.className='chico';lab.style.display='block';lab.style.margin='0 0 8px';
   const inp=document.createElement('input');inp.type='text';inp.id='nombre';inp.maxLength=80;inp.value=state.name;inp.autocomplete='off';inp.oninput=()=>{state.name=inp.value;guardar();};
-  const priv=document.createElement('label');priv.className='nube';priv.innerHTML='<input type="checkbox" id="nubeNo"><span>Tus respuestas se guardan en este dispositivo. Algunas palabras sueltas se suman, sin tu nombre, a una actividad del grupo. Marcá acá si no querés sumarlas.</span>';
   const abrir=document.createElement('p');abrir.className='chico';abrir.innerHTML='¿Ya empezaste en otro dispositivo? <button type="button" class="link" id="abrirCopia">Abrir mi copia</button>';
-  cuerpo.append(lab,inp,priv,abrir);
-  $('nubeNo').checked=nubeApagada();$('nubeNo').onchange=e=>{try{e.target.checked?localStorage.setItem(NUBE_NO,'1'):localStorage.removeItem(NUBE_NO);}catch(err){}syncNube();};
+  cuerpo.append(lab,inp,abrir);
   $('abrirCopia').onclick=()=>$('archivo').click();
  }else if(p.campo){
   if(UNE[p.id]){const r=document.createElement('div');r.className='recuerda';for(const k of UNE[p.id]){const ch=document.createElement('div');ch.className='chip';ch.style.setProperty('--c',COLOR[k]);ch.innerHTML=`<b>${esc(CORTO[k])}</b>${esc(lineas(k).slice(0,3).join(' · ')||'Todavía vacío')}`;r.append(ch);}cuerpo.append(r);}
