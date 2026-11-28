@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La nube que construimos juntos · Adaptaris y OSDEPYM</title>
+<script src="config.js"></script>
+<style>
+@font-face{font-family:Anton;src:url('fonts/anton-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC;font-display:block}
+@font-face{font-family:Anton;src:url('fonts/anton-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F;font-display:block}
+@font-face{font-family:SpaceMono;src:url('fonts/spacemono-400.woff2') format('woff2');font-display:block}
+@font-face{font-family:SpaceMono;font-weight:700;src:url('fonts/spacemono-700.woff2') format('woff2');font-display:block}
+:root{--ink:#04140f;--panel:#071f19;--teal:#00BFAF;--teal2:#7FE6DE;--coral:#FF7048;--coral2:#FFB199;--sand:#F6E7C8;--paper:#F7F7F7}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:#eef6f2}
+body{font-family:SpaceMono,monospace}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.panel{position:fixed;left:3.2vmin;top:3.4vmin;max-width:30vw;z-index:3;pointer-events:none}
+.brand{font:700 clamp(14px,2.2vmin,24px) SpaceMono,monospace;letter-spacing:.02em}.brand b{color:var(--coral)}
+.kicker{font-size:clamp(10px,1.45vmin,15px);letter-spacing:.22em;text-transform:uppercase;color:var(--teal2);margin:2.6vmin 0 1.2vmin}
+h1{font:400 clamp(30px,6.4vmin,80px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.005em}
+h1 em{font-style:normal;color:var(--teal)}
+.stats{margin-top:3vmin;display:flex;flex-direction:column;gap:1.4vmin}
+.stat b{display:block;font:400 clamp(28px,6vmin,72px)/1 Anton,Impact,sans-serif;color:var(--coral)}
+.stat span{font-size:clamp(10px,1.35vmin,14px);letter-spacing:.14em;text-transform:uppercase;color:#b9cfc6}
+.legend{margin-top:3.2vmin;display:grid;gap:.9vmin;font-size:clamp(10px,1.3vmin,14px);letter-spacing:.08em;text-transform:uppercase;color:#cfe0d9}
+.legend i{display:inline-block;width:1.6vmin;height:1.6vmin;margin-right:1vmin;vertical-align:middle;border-radius:50%}
+.foot{position:fixed;left:3.2vmin;bottom:2.6vmin;z-index:3;font-size:clamp(9px,1.2vmin,13px);letter-spacing:.14em;text-transform:uppercase;color:#7f9c91;pointer-events:none}
+.foot .live{color:var(--teal2)}.demo{color:var(--coral)!important}
+.tools{position:fixed;right:2.2vmin;top:2.2vmin;z-index:6;display:flex;gap:.8vmin;opacity:.15;transition:opacity .3s}
+.tools:hover,.tools.show{opacity:1}
+.tools button{font:700 clamp(10px,1.35vmin,14px) SpaceMono,monospace;letter-spacing:.06em;background:#0b2a22;color:#dff3ec;border:1px solid #2f5a4d;padding:.9vmin 1.4vmin;cursor:pointer}
+.tools button:hover{border-color:var(--teal);color:var(--teal2)}
+.news{position:fixed;right:2.2vmin;bottom:2.4vmin;z-index:6;font-size:clamp(10px,1.35vmin,14px);letter-spacing:.08em;background:#0b2a22;border:1px solid var(--teal);color:var(--teal2);padding:1vmin 1.6vmin;display:none;cursor:pointer}
+.curtain{position:fixed;inset:0;z-index:10;background:radial-gradient(120% 90% at 50% 40%,#0b2c24 0%,#04140f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity 1.1s ease}
+.curtain.out{opacity:0;pointer-events:none}
+.curtain .star{font-size:9vmin;color:var(--coral);animation:spin 18s linear infinite;line-height:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.curtain p{margin:2vmin 0 0;font-size:clamp(12px,1.8vmin,20px);letter-spacing:.3em;text-transform:uppercase;color:var(--teal2)}
+.curtain h2{font:400 clamp(40px,10vmin,130px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:2.4vmin 0 0}
+.curtain small{margin-top:4vmin;font-size:clamp(11px,1.5vmin,16px);letter-spacing:.18em;text-transform:uppercase;color:#93b3a7;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.msg{position:fixed;inset:auto 0 45% 0;z-index:4;text-align:center;font-size:clamp(13px,2vmin,22px);color:#cfe0d9;padding:0 8vw;display:none}
+.lista{position:fixed;inset:0;z-index:8;background:#04140ff2;overflow:auto;padding:6vmin 5vmin;display:none}
+.lista h2{font:400 clamp(28px,5vmin,60px) Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 3vmin}
+.lista .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2.4vmin}
+.lista section{border-top:3px solid var(--teal);padding-top:1.2vmin}.lista h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 1vmin}
+.lista ol{margin:0;padding-left:22px;font:16px/1.6 Arial,sans-serif}
+@media (max-aspect-ratio:1/1){.panel{max-width:none;right:4vw}.legend,.stats{display:none}h1{font-size:8vw}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<div class="panel">
+  <div class="brand">adaptaris<b>✦</b> <span style="color:#7f9c91;font-weight:400">× OSDEPYM</span></div>
+  <div class="kicker">Marketing Digital 2027 · Nube colectiva</div>
+  <h1>La nube que<br>construimos<br><em>juntos.</em></h1>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b id="nPersonas">0</b><span>personas aportaron</span></div>
+    <div class="stat"><b id="nPalabras">0</b><span>palabras distintas</span></div>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <div><i style="background:#FF7048"></i>Lo que amás</div>
+    <div><i style="background:#00BFAF"></i>En lo que sos bueno</div>
+    <div><i style="background:#7FE6DE"></i>Lo que el mundo necesita</div>
+    <div><i style="background:#FFB199"></i>Por lo que te pueden pagar</div>
+    <div><i style="background:#F6E7C8"></i>Pasión · Misión · Profesión · Vocación</div>
+    <div><i style="background:#ffffff"></i>Propósito</div>
+  </div>
+</div>
+<div class="foot" id="pie">Anónima · solo palabras clave · <span class="live" id="vivo">en vivo</span></div>
+<div class="tools" id="tools">
+  <button type="button" id="bLista" title="Ver como lista (L)">LISTA</button>
+  <button type="button" id="bAct" title="Actualizar (A)">ACTUALIZAR</button>
+  <button type="button" id="bFs" title="Pantalla completa (F)">PANTALLA COMPLETA</button>
+</div>
+<button type="button" class="news" id="news"></button>
+<p class="msg" id="msg" role="status"></p>
+<div class="lista" id="lista" role="dialog" aria-label="La nube como lista"><h2>La nube, palabra por palabra</h2><div class="grid" id="listaGrid"></div><p style="margin-top:3vmin;color:#93b3a7">L o Esc para volver a la nube.</p></div>
+<div class="curtain" id="cortina" role="button" tabindex="0" aria-label="Revelar la nube">
+  <div class="star" aria-hidden="true">✦</div>
+  <p>Una última cosa</p>
+  <h2>Lo construimos<br>entre todos</h2>
+  <small>Tocá o presioná espacio para revelar</small>
+</div>
+<script>
+'use strict';
+/* Nube final con forma de IKIGAI · alpha 28/11/2026. Algoritmo de ubicación tipo Wordle / d3-cloud (espiral +
+   detección de colisiones sobre una grilla), restringido a cada zona del IKIGAI: 4 círculos, 4 cruces y el centro.
+   Tamaño = cantidad de personas que eligieron la palabra (escala de potencia). Sin datos personales: solo totales. */
+const cfg=window.TALLER||{};
+const Q=new URLSearchParams(location.search);
+const DEMO=Q.has('demo');
+const SALA=Q.get('sala')||cfg.sala||'osdepym-2026-12-02';
+const ZONAS=['love','skill','need','sustain','passion','mission','profession','vocation','direction'];
+const ZI=Object.fromEntries(ZONAS.map((z,i)=>[z,i]));
+const NOMBRE={love:'Lo que amás',skill:'En lo que sos bueno',need:'Lo que el mundo necesita',sustain:'Por lo que te pueden pagar',passion:'Pasión',mission:'Misión',profession:'Profesión',vocation:'Vocación',direction:'Propósito'};
+const COLOR={love:'#FF7048',skill:'#00BFAF',need:'#7FE6DE',sustain:'#FFB199',passion:'#F6E7C8',mission:'#F6E7C8',profession:'#F6E7C8',vocation:'#F6E7C8',direction:'#FFFFFF'};
+const FILL={love:'rgba(255,112,72,.11)',skill:'rgba(0,191,175,.12)',need:'rgba(127,230,222,.09)',sustain:'rgba(255,177,153,.09)'};
+const D=120,R=190;                  /* geometría en unidades: centros a D del origen, radio R */
+const CENT={love:[0,-D],skill:[-D,0],need:[D,0],sustain:[0,D]};
+const $=id=>document.getElementById(id);
+const cv=$('lienzo'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1,G=null,layout=[],datos={participantes:0,palabras:[]},firma='',revelado=false,t0=0,anim=null,pendientes=null;
+
+function zonaEn(u,v){const a=u*u+(v+D)*(v+D)<=R*R,s=(u+D)*(u+D)+v*v<=R*R,n=(u-D)*(u-D)+v*v<=R*R,p=u*u+(v-D)*(v-D)<=R*R;const c=a+s+n+p;
+ if(!c)return -1;if(c===1)return a?0:s?1:n?2:3;if(c===2){if(a&&s)return 4;if(a&&n)return 5;if(s&&p)return 6;if(n&&p)return 7;}return 8;}
+
+function geometria(){
+ W=innerWidth;H=innerHeight;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
+ const ancho=W>=H*1.15;                          /* pantalla apaisada: panel a la izquierda */
+ const areaW=ancho?W*0.66:W*0.98,areaH=ancho?H*0.94:H*0.70;
+ const S=Math.min(areaW,areaH);const k=S/(2*(D+R)+90);
+ const cx=ancho?W-areaW/2-W*0.01:W/2,cy=ancho?H/2:H-areaH/2-H*0.02;
+ const c=Math.max(3,Math.round(S/230));const gw=Math.ceil(W/c),gh=Math.ceil(H/c);
+ const zona=new Int8Array(gw*gh).fill(-1),occ=new Uint8Array(gw*gh);
+ const suma=ZONAS.map(()=>[0,0,0]);
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const x=(i+.5)*c,y=(j+.5)*c;const z=zonaEn((x-cx)/k,(y-cy)/k);zona[j*gw+i]=z;if(z>=0){suma[z][0]+=x;suma[z][1]+=y;suma[z][2]++;}}
+ const ancla=suma.map(([sx,sy,n],z)=>{let x=sx/n,y=sy/n;const i=Math.floor(x/c),j=Math.floor(y/c);if(zona[j*gw+i]!==z){let best=1e12;for(let jj=0;jj<gh;jj++)for(let ii=0;ii<gw;ii++)if(zona[jj*gw+ii]===z){const d=(ii*c-x)**2+(jj*c-y)**2;if(d<best){best=d;x=(ii+.5)*c;y=(jj+.5)*c;}}}return [x,y,n*c*c];});
+ G={k,cx,cy,c,gw,gh,zona,occ,ancla,S};
+}
+const P=(u,v)=>[G.cx+u*G.k,G.cy+v*G.k];
+function reservar(x,y,w,h){const {c,gw,gh,occ}=G;for(let j=Math.max(0,Math.floor(y/c));j<=Math.min(gh-1,Math.floor((y+h)/c));j++)for(let i=Math.max(0,Math.floor(x/c));i<=Math.min(gw-1,Math.floor((x+w)/c));i++)occ[j*gw+i]=1;}
+function libre(x,y,w,h,z){const {c,gw,gh,zona,occ}=G;const i0=Math.floor(x/c),i1=Math.floor((x+w)/c),j0=Math.floor(y/c),j1=Math.floor((y+h)/c);
+ if(i0<0||j0<0||i1>=gw||j1>=gh)return false;
+ const prueba=(i,j)=>zona[j*gw+i]===z&&!occ[j*gw+i];
+ if(!prueba(i0,j0)||!prueba(i1,j0)||!prueba(i0,j1)||!prueba(i1,j1))return false;
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)if(zona[j*gw+i]!==z||occ[j*gw+i])return false;return true;}
+
+const ROTULOS=[];
+function rotulos(){
+ ROTULOS.length=0;const f=Math.max(11,G.S*0.0175);ctx.font=`700 ${f}px SpaceMono,monospace`;
+ const caja=(txt,x,y,al)=>{const w=ctx.measureText(txt).width;const bx=al==='right'?x-w:al==='center'?x-w/2:x;ROTULOS.push({txt,x,y,al,f});reservar(bx-4,y-f-2,w+8,f+8);};
+ let [x,y]=P(0,-D-R);caja('LO QUE AMÁS',x,y-10,'center');
+ [x,y]=P(0,D+R);caja('POR LO QUE TE PUEDEN PAGAR',x,y+f+8,'center');
+ [x,y]=P(-D-R,0);caja('EN LO QUE',x-12,y-2,'right');caja('SOS BUENO',x-12,y+f+2,'right');
+ [x,y]=P(D+R,0);caja('LO QUE EL MUNDO',x+12,y-2,'left');caja('NECESITA',x+12,y+f+2,'left');
+ const h=Math.sqrt(R*R-D*D/2)/Math.SQRT2,t=-(D/2+h)*0.80;
+ for(const [u,v,txt] of [[t,t,'PASIÓN'],[-t,t,'MISIÓN'],[t,-t,'PROFESIÓN'],[-t,-t,'VOCACIÓN']]){[x,y]=P(u,v);caja(txt,x,y+f/2,'center');}
+ [x,y]=P(0,-118);caja('PROPÓSITO',x,y,'center');
+}
+
+function medir(txt,size){ctx.font=`400 ${size}px Anton,Impact,sans-serif`;const m=ctx.measureText(txt);return {w:m.width,asc:m.actualBoundingBoxAscent,desc:m.actualBoundingBoxDescent};}
+function ubicar(){
+ geometria();rotulos();layout=[];
+ const lista=datos.palabras.filter(p=>ZI[p.zona]!==undefined&&p.palabra);
+ const max=Math.max(1,...lista.map(p=>p.personas));
+ const porZona=ZONAS.map(z=>lista.filter(p=>p.zona===z).sort((a,b)=>b.personas-a.personas||a.palabra.localeCompare(b.palabra)).slice(0,z==='direction'?110:90));
+ const minF=Math.max(11,G.S*0.017);
+ for(let zi=0;zi<9;zi++){
+  const z=ZONAS[zi],ws=porZona[zi];if(!ws.length)continue;
+  const area=G.ancla[zi][2];const maxF=Math.min(G.S*0.085,Math.sqrt(area)*(zi>=4&&zi<8?0.30:0.24));
+  ws.forEach((p,rank)=>{
+   const txt=p.palabra.toUpperCase();let size=max===1?Math.max(minF,Math.min(maxF*0.55,minF*1.9)):minF+(maxF-minF)*Math.pow(p.personas/max,0.6);
+   let puesto=null;
+   for(let intento=0;intento<14&&!puesto;intento++){
+    const m=medir(txt,size),pad=Math.max(2,size*0.10);
+    for(const rot of (rank>2&&size<maxF*0.7?[0,1]:[0])){
+     const w=(rot?m.asc+m.desc:m.w)+pad*2,h=(rot?m.w:m.asc+m.desc)+pad*2;
+     const [ax,ay]=G.ancla[zi];const paso=G.c*0.35;
+     for(let t=0;t<900;t+=0.21){const rr=paso*t,x=ax+rr*Math.cos(t)*1.3-w/2,y=ay+rr*Math.sin(t)*0.85-h/2;
+      if(rr>G.S*0.55)break;
+      if(libre(x,y,w,h,zi)){reservar(x,y,w,h);puesto={txt,z,zi,size,rot,x,y,w,h,pad,asc:m.asc,personas:p.personas,rank};break;}}
+     if(puesto)break;}
+    size*=0.88;if(size<minF*0.92)break;}
+   if(puesto)layout.push(puesto);
+  });
+ }
+ /* orden de aparición: círculos intercalados, después cruces, al final el propósito */
+ const orden=(e)=>(e.zi<4?0:e.zi<8?1:2)*1e6+e.rank*10+e.zi;
+ layout.sort((a,b)=>orden(a)-orden(b));
+ const n=layout.length,total=Math.min(9000,1800+n*16);
+ layout.forEach((e,i)=>{e.t=i/(Math.max(1,n-1))*total+(e.zi===8?600:0);});
+ $('nPersonas').textContent=(datos.participantes||0).toLocaleString('es-AR');
+ $('nPalabras').textContent=lista.length.toLocaleString('es-AR');
+ renderLista();
+}
+
+function fondo(){
+ ctx.clearRect(0,0,W,H);const g=ctx.createRadialGradient(G.cx,G.cy,0,G.cx,G.cy,G.S*0.75);g.addColorStop(0,'#0c3128');g.addColorStop(1,'#04140f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(const z of ['love','skill','need','sustain']){const [u,v]=CENT[z];const [x,y]=P(u,v);ctx.beginPath();ctx.arc(x,y,R*G.k,0,Math.PI*2);ctx.fillStyle=FILL[z];ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba(223,243,236,.28)';ctx.stroke();}
+ const [x0,y0]=P(0,0);const gl=ctx.createRadialGradient(x0,y0,0,x0,y0,(R-D/2)*G.k);gl.addColorStop(0,'rgba(0,191,175,.20)');gl.addColorStop(1,'rgba(0,191,175,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x0,y0,(R-D/2)*G.k,0,Math.PI*2);ctx.fill();
+ for(const r of ROTULOS){ctx.font=`700 ${r.f}px SpaceMono,monospace`;ctx.textAlign=r.al;ctx.textBaseline='alphabetic';ctx.fillStyle='rgba(207,224,217,.55)';ctx.fillText(r.txt,r.x,r.y);}
+}
+function easeOut(x){return 1-Math.pow(1-Math.min(1,Math.max(0,x)),3);}
+function dibujar(ahora){
+ fondo();const dt=revelado?ahora-t0:-1;let falta=false;
+ for(const e of layout){
+  const p=revelado?easeOut((dt-e.t)/700):0;if(p<1)falta=true;if(p<=0)continue;
+  const s=0.65+0.35*p;ctx.save();ctx.globalAlpha=p*(e.rank<3?1:e.rank<12?0.95:0.82);
+  ctx.translate(e.x+e.w/2,e.y+e.h/2);if(e.rot)ctx.rotate(-Math.PI/2);ctx.scale(s,s);
+  ctx.font=`400 ${e.size}px Anton,Impact,sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle=COLOR[e.z];
+  if(e.zi===8&&e.rank<4){ctx.shadowColor='rgba(0,191,175,.75)';ctx.shadowBlur=e.size*0.35;}
+  const bw=e.rot?e.h:e.w,bh=e.rot?e.w:e.h;ctx.fillText(e.txt,0,-bh/2+e.pad+e.asc);ctx.restore();
+ }
+ if(falta&&revelado)anim=requestAnimationFrame(dibujar);else anim=null;
+}
+function redibujar(inmediato){if(anim)cancelAnimationFrame(anim);if(inmediato)t0=performance.now()-1e6;anim=requestAnimationFrame(dibujar);}
+
+function renderLista(){const g=$('listaGrid');g.replaceChildren();for(const z of ZONAS){const ws=datos.palabras.filter(p=>p.zona===z).sort((a,b)=>b.personas-a.personas).slice(0,15);const s=document.createElement('section');const h=document.createElement('h3');h.textContent=NOMBRE[z];h.style.color=COLOR[z];const ol=document.createElement('ol');for(const p of ws){const li=document.createElement('li');li.textContent=p.palabra+' · '+p.personas;ol.append(li);}if(!ws.length){const li=document.createElement('li');li.textContent='Sin palabras todavía';ol.append(li);}s.append(h,ol);g.append(s);}}
+
+function demo(){const base={love:['enseñar','crear','viajar','cocinar','escuchar','diseñar','escribir','la música','acompañar','aprender','la naturaleza','fotografía'],skill:['organizar','comunicar','vender','escuchar','planificar','diseño','redes sociales','negociar','liderar','excel','explicar'],need:['orientación','tiempo','confianza','acompañamiento','información clara','comunidad','salud mental','educación financiera','inclusión'],sustain:['talleres','asesorías','cursos online','consultoría','productos','suscripción','servicios','eventos'],passion:['diseñar experiencias','enseñar creando','cocina saludable','contar historias'],mission:['acompañar emprendedores','educación accesible','cuidar personas'],profession:['consultoría','capacitación','marketing digital','gestión'],vocation:['formación','bienestar','comunidad'],direction:['educar con propósito','emprender con sentido','crear comunidad','transformar','libertad','impacto']};
+ const out=[];let seed=7;const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+ for(const z of ZONAS)base[z].forEach((w,i)=>out.push({zona:z,palabra:w,personas:Math.max(1,Math.round(60*Math.pow(rnd(),1.6)/(1+i*0.35)))}));
+ return {participantes:312,palabras:out};}
+
+function aviso(t){const m=$('msg');m.textContent=t||'';m.style.display=t?'block':'none';}
+async function traer(silencioso){
+ if(DEMO){datos=demo();firma='demo';$('pie').innerHTML='<span class="demo">Datos de ejemplo para ensayo · no son aportes reales</span>';return true;}
+ if(!cfg.supabaseUrl||!cfg.supabaseKey){aviso('La nube todavía no está conectada: falta completar config.js con los datos de Supabase.');return false;}
+ try{const h={'Content-Type':'application/json',apikey:cfg.supabaseKey};if(!String(cfg.supabaseKey).startsWith('sb_'))h.Authorization='Bearer '+cfg.supabaseKey;
+  const r=await fetch(cfg.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/rpc/nube_totales',{method:'POST',headers:h,body:JSON.stringify({p_sala:SALA})});
+  const j=await r.json();if(!r.ok)throw Error(j.message||('Error '+r.status));
+  const nueva=JSON.stringify(j);if(nueva===firma)return false;
+  if(revelado&&silencioso&&firma){pendientes=j;const nn=(j.palabras||[]).length-datos.palabras.length;const b=$('news');b.textContent=(nn>0?`+${nn} palabras nuevas`:'Hay aportes nuevos')+' · A para actualizar';b.style.display='block';return false;}
+  datos={participantes:j.participantes||0,palabras:j.palabras||[]};firma=nueva;aviso(datos.palabras.length?'':'Todavía no hay palabras en la nube de esta sala.');$('vivo').textContent='en vivo · sala '+SALA;return true;}
+ catch(e){$('vivo').textContent='sin conexión';if(!datos.palabras.length)aviso('No se pudo leer la nube: '+e.message);return false;}
+}
+async function actualizar(){if(pendientes){datos={participantes:pendientes.participantes||0,palabras:pendientes.palabras||[]};firma=JSON.stringify(pendientes);pendientes=null;$('news').style.display='none';}else await traer(false);ubicar();t0=performance.now();redibujar();}
+function revelar(){if(revelado)return;revelado=true;$('cortina').classList.add('out');t0=performance.now()+700;redibujar();}
+function pantallaCompleta(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
+
+$('cortina').addEventListener('click',revelar);
+$('bFs').onclick=e=>{pantallaCompleta();e.currentTarget.blur();};
+$('bAct').onclick=e=>{actualizar();e.currentTarget.blur();};
+$('bLista').onclick=e=>{const l=$('lista');l.style.display=l.style.display==='block'?'none':'block';e.currentTarget.blur();};
+$('news').onclick=actualizar;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+ if(!revelado&&(k===' '||k==='enter')){e.preventDefault();revelar();return;}
+ if(k==='f')pantallaCompleta();else if(k==='a'||k==='r')actualizar();else if(k==='l'){const l=$('lista');l.style.display=l.style.display==='block'?'none':'block';}else if(k==='escape')$('lista').style.display='none';});
+let tm=null;addEventListener('mousemove',()=>{$('tools').classList.add('show');clearTimeout(tm);tm=setTimeout(()=>$('tools').classList.remove('show'),2200);});
+let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ubicar();redibujar(true);},250);});
+(async()=>{try{await document.fonts.load('400 40px Anton');await document.fonts.load('700 14px SpaceMono');}catch(e){}
+ await traer(false);ubicar();dibujar(performance.now());
+ if(Q.has('revelar'))revelar();
+ if(!DEMO)setInterval(()=>traer(true).then(c=>{if(c&&!revelado){ubicar();dibujar(performance.now());}}),15000);})();
+</script>
+</body>
+</html>
