@@ -1,0 +1,17 @@
+PEDIDO INICIAL · DEMO DE CREACIÓN DE UN IKIGAI INTERACTIVO
+
+Creá una herramienta web de IKIGAI en un único HTML, con CSS y JavaScript incluidos, sin librerías externas. La usa una persona desde el celular durante un taller y quiere construir un mapa propio.
+
+Incluí cuatro campos abiertos: lo que disfruto, lo que sé hacer, el aporte que quiero explorar y lo que podría sostenerlo. Explicá que este último puede ser un intercambio económico o condiciones de tiempo y recursos. Mostrá un mapa visual que se actualice al escribir. Debajo, una dirección personal editable que nunca se sobrescriba automáticamente. Los campos vacíos deben figurar como Pendiente.
+
+Usá una identidad propia con verde profundo, verde agua, coral suave y fondo claro. Letra legible, rótulos asociados a los campos, foco visible, botones grandes y diseño para celular. Sin puntajes, perfiles psicológicos, respuestas inventadas ni llamadas a una API. La IA está ayudando a construir la herramienta; no analiza al participante dentro de ella. No envíes respuestas a un servidor.
+
+Entregá el archivo HTML y comprobá: escribir, corregir, dejar un campo vacío y usar texto largo desde una ventana angosta. Indicá los límites de esta versión. No presentes el mapa como descubrimiento definitivo de un propósito ni como validación comercial.
+
+MEJORA PARA MOSTRAR EN VIVO
+
+Agregá un botón «Descargar mi IKIGAI» que entregue un informe HTML autónomo con las cuatro respuestas actuales, la dirección y los pendientes. Tratá el texto ingresado como texto, no como HTML ejecutable. Conservá edición, valores y uso en celular. Descargá y abrí el resultado; después cambiá una respuesta y verificá que una segunda descarga refleje el cambio.
+
+EVOLUCIÓN PREPARADA PARA EL TALLER
+
+La herramienta completa agrega: preguntas guiadas y profundización opcional, varias ideas por dimensión, una prioridad elegida, conexiones escritas por la persona, dirección revisable, acción, señal y fecha, guardado local, recuperación JSON, informe completo, texto, imagen PNG/SVG e impresión. Desarrollar y comprobar por etapas. No atribuir toda esta versión a una generación instantánea.
