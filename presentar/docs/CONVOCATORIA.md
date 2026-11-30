@@ -179,7 +179,7 @@ El email de OSDEPYM sigue siendo el canal probado; Instagram (@emilianocobe) amp
 - **Cada actividad:** Estamos en la estación [número]. Podés dejar pendientes y volver. No hace falta mandar respuestas personales al chat.
 - **Demo:** El prompt y los respaldos se comparten como recurso. Un prototipo no es una validación comercial.
 - **EDE:** Para seguir con el programa gratuito, sumate a la comunidad: https://www.skool.com/entorno-digital-estrategico/
-- **Diplomatura:** Si querés profundizar, la Diplomatura en Entornos Digitales Estratégicos tiene el aval y la certificación de la Universidad de San Pablo Tucumán (USP-T). Es de pregrado (alcanza con el secundario) y las clases en vivo son en Skool. Inscripción: https://app.adaptaris.com/inscripcion?utm_source=osdepym&utm_medium=zoom&utm_campaign=charla-2026-12-02. **El 18/11/2026 a la tarde devolvía 404; en una verificación posterior del mismo día respondió 200 con el formulario de inscripción. Volver a abrirla antes de usarla.**
+- **Diplomatura:** Si querés profundizar, la Diplomatura en Entornos Digitales Estratégicos tiene el aval y la certificación de la Universidad de San Pablo Tucumán (USP-T). Es de pregrado (alcanza con el secundario) y las clases en vivo son en Skool. Primer paso (agenda): https://adaptaris.com/inscripcion/?utm_source=osdepym&utm_medium=zoom&utm_campaign=taller-2026-12-02
 - **Preguntas:** Escribí una duda de criterio o de consigna; la moderadora agrupa las que se repiten.
 - **Cierre:** Gracias por participar. Seguí a Emiliano en Instagram: @emilianocobe
 

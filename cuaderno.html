@@ -57,6 +57,8 @@ input[type=text]:focus{border-color:var(--teal-d);outline:none;box-shadow:0 0 0 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 h1:focus{outline:none}
+@media(max-width:520px){.nav{justify-content:space-between;gap:6px;padding-left:12px;padding-right:12px}.saved{min-width:0;font-size:11px;white-space:nowrap}.nav .primary{min-width:0;padding:15px 22px}.nav .ghost{padding:15px 4px}}
+@media(max-width:350px){.saved{display:none}}
 
 /* cuaderno simple · se suma a _build/ikigai2/app.css (mismo sistema visual) */
 .kicker{font:12px Space,monospace;letter-spacing:.12em;text-transform:uppercase;color:#b93e20;margin:0 0 10px;min-height:1em}

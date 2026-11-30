@@ -57,6 +57,8 @@ input[type=text]:focus{border-color:var(--teal-d);outline:none;box-shadow:0 0 0 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 h1:focus{outline:none}
+@media(max-width:520px){.nav{justify-content:space-between;gap:6px;padding-left:12px;padding-right:12px}.saved{min-width:0;font-size:11px;white-space:nowrap}.nav .primary{min-width:0;padding:15px 22px}.nav .ghost{padding:15px 4px}}
+@media(max-width:350px){.saved{display:none}}
 </style></head>
 <body>
 <header class="top"><span class="brand">adaptaris<b>✦</b></span><span class="count" id="count"></span></header>
@@ -116,16 +118,16 @@ const FASES=['Círculos','Cruces','Propósito','Mapa'];
 const CORTO={love:'Lo que amás',skill:'En lo que sos bueno',need:'Lo que el mundo necesita',sustain:'Por lo que te pueden pagar'};
 const PASOS=[
  {id:'inicio',fase:-1,titulo:'Tu IKIGAI',instr:'Son 10 preguntas cortas. Al final te llevás tu mapa.'},
- {id:'amas',fase:0,campo:'love',zona:['love'],titulo:'¿Qué amás hacer?',instr:'Escribí 2 o 3 actividades que te den energía. Una por renglón.',ej:'Enseñar\nCocinar para otros\nOrganizar viajes'},
- {id:'bueno',fase:0,campo:'skill',zona:['skill'],titulo:'¿En qué sos bueno?',instr:'Escribí 2 o 3 cosas que ya sabés hacer. Una por renglón.',ej:'Explicar temas difíciles\nOrganizar equipos'},
- {id:'necesita',fase:0,campo:'need',zona:['need'],titulo:'¿Qué necesita el mundo?',instr:'Escribí 2 o 3 problemas de personas que conocés. Uno por renglón.',ej:'Emprendedores que no saben por dónde empezar\nFamilias sin tiempo para cocinar'},
- {id:'pagar',fase:0,campo:'sustain',zona:['sustain'],titulo:'¿Por qué te podrían pagar?',instr:'Escribí 2 o 3 cosas por las que alguien te pagaría. Una por renglón.',ej:'Talleres\nAsesorías'},
- {id:'pasion',fase:1,campo:'passion',zona:['love','skill'],titulo:'Tu pasión',instr:'Uní lo que amás con lo que sabés hacer en una actividad concreta.',ej:'Dar talleres de cocina para principiantes'},
- {id:'mision',fase:1,campo:'mission',zona:['love','need'],titulo:'Tu misión',instr:'Uní lo que amás con lo que el mundo necesita: ¿a quién querés ayudar y con qué?',ej:'Acompañar a emprendedores en su primer paso'},
- {id:'profesion',fase:1,campo:'profession',zona:['skill','sustain'],titulo:'Tu profesión',instr:'Uní lo que sabés hacer con algo por lo que te pagarían.',ej:'Asesorías para ordenar pequeños negocios'},
- {id:'vocacion',fase:1,campo:'vocation',zona:['need','sustain'],titulo:'Tu vocación',instr:'Uní lo que el mundo necesita con algo por lo que te pagarían.',ej:'Cursos accesibles para emprendedores'},
- {id:'proposito',fase:2,campo:'purpose',zona:['center'],titulo:'Tu propósito',instr:'Mirá tus cuatro cruces y escribí en una frase qué querés construir.',ej:'Ayudar a emprendedores a empezar con claridad, enseñando lo que sé.'},
- {id:'accion',fase:2,campo:'action',zona:['center'],titulo:'Tu primer paso',instr:'Escribí una acción pequeña y cuándo la vas a hacer.',ej:'Conversar con 3 emprendedores antes del 15 de diciembre.'},
+ {id:'amas',fase:0,campo:'love',zona:['love'],titulo:'¿Qué amás hacer?',instr:'Escribí 2 o 3 actividades que te den energía. Una por renglón.',ej:'Cocinar para otros\nEnseñar recetas simples\nOrganizar encuentros'},
+ {id:'bueno',fase:0,campo:'skill',zona:['skill'],titulo:'¿En qué sos bueno?',instr:'Escribí 2 o 3 cosas que ya sabés hacer. Una por renglón.',ej:'Explicar paso a paso\nOrganizar tiempos\nCocina saludable'},
+ {id:'necesita',fase:0,campo:'need',zona:['need'],titulo:'¿Qué necesita el mundo?',instr:'Escribí 2 o 3 problemas de personas que conocés. Uno por renglón.',ej:'Familias sin tiempo para cocinar\nPersonas que quieren comer mejor'},
+ {id:'pagar',fase:0,campo:'sustain',zona:['sustain'],titulo:'¿Por qué te podrían pagar?',instr:'Escribí 2 o 3 cosas por las que alguien te pagaría. Una por renglón.',ej:'Talleres de cocina\nViandas semanales\nAsesorías de menú'},
+ {id:'pasion',fase:1,campo:'passion',zona:['love','skill'],titulo:'Tu pasión',instr:'Uní lo que amás con lo que sabés hacer en una actividad concreta.',ej:'Dar talleres de cocina saludable para principiantes'},
+ {id:'mision',fase:1,campo:'mission',zona:['love','need'],titulo:'Tu misión',instr:'Uní lo que amás con lo que el mundo necesita: ¿a quién querés ayudar y con qué?',ej:'Ayudar a familias con poco tiempo a comer mejor'},
+ {id:'profesion',fase:1,campo:'profession',zona:['skill','sustain'],titulo:'Tu profesión',instr:'Uní lo que sabés hacer con algo por lo que te pagarían.',ej:'Talleres y asesorías de menú semanal'},
+ {id:'vocacion',fase:1,campo:'vocation',zona:['need','sustain'],titulo:'Tu vocación',instr:'Uní lo que el mundo necesita con algo por lo que te pagarían.',ej:'Viandas saludables para familias ocupadas'},
+ {id:'proposito',fase:2,campo:'purpose',zona:['center'],titulo:'Tu propósito',instr:'Mirá tus cuatro cruces y escribí en una frase qué querés construir.',ej:'Ayudar a familias con poco tiempo a comer rico y sano, enseñando a cocinar simple.'},
+ {id:'accion',fase:2,campo:'action',zona:['center'],titulo:'Tu primer paso',instr:'Escribí una acción pequeña y cuándo la vas a hacer.',ej:'Dar un taller de prueba a 5 vecinos antes del 20 de diciembre.'},
  {id:'mapa',fase:3,titulo:'Tu IKIGAI',instr:'Listo. Descargá tu mapa para tenerlo a mano.'}
 ];
 /* enlaces viejos (QR y guión anteriores) siguen funcionando */
@@ -198,7 +200,8 @@ function render(){
   const lab=document.createElement('label');lab.htmlFor='nombre';lab.textContent='Tu nombre o el de tu proyecto (opcional)';lab.className='chico';lab.style.display='block';lab.style.margin='0 0 8px';
   const inp=document.createElement('input');inp.type='text';inp.id='nombre';inp.maxLength=80;inp.value=state.name;inp.autocomplete='off';inp.oninput=()=>{state.name=inp.value;guardar();};
   const abrir=document.createElement('p');abrir.className='chico';abrir.innerHTML='¿Ya empezaste en otro dispositivo? <button type="button" class="link" id="abrirCopia">Abrir mi copia</button>';
-  cuerpo.append(lab,inp,abrir);
+  const av=document.createElement('p');av.className='chico';av.id='avisoNube';av.textContent='Algunas palabras sueltas se suman, sin tu nombre, a una actividad del grupo.';
+  cuerpo.append(lab,inp,av,abrir);
   $('abrirCopia').onclick=()=>$('archivo').click();
  }else if(p.campo){
   if(UNE[p.id]){const r=document.createElement('div');r.className='recuerda';for(const k of UNE[p.id]){const ch=document.createElement('div');ch.className='chip';ch.style.setProperty('--c',COLOR[k]);ch.innerHTML=`<b>${esc(CORTO[k])}</b>${esc(lineas(k).slice(0,3).join(' · ')||'Todavía vacío')}`;r.append(ch);}cuerpo.append(r);}
