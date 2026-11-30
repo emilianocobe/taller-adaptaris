@@ -14,4 +14,4 @@ Agregá un botón «Descargar mi IKIGAI» que entregue un informe HTML autónomo
 
 EVOLUCIÓN PREPARADA PARA EL TALLER
 
-La herramienta completa agrega: preguntas guiadas y profundización opcional, varias ideas por dimensión, una prioridad elegida, conexiones escritas por la persona, dirección revisable, acción, señal y fecha, guardado local, recuperación JSON, informe completo, texto, imagen PNG/SVG e impresión. Desarrollar y comprobar por etapas. No atribuir toda esta versión a una generación instantánea.
+La herramienta completa agrega: una pregunta por pantalla con su ejemplo, cuatro círculos, cuatro cruces escritos por la persona, propósito, primer paso, guardado local, mapa en imagen PNG y copia JSON para seguir editando. Desarrollar y comprobar por etapas. No atribuir toda esta versión a una generación instantánea.

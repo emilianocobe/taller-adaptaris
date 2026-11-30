@@ -169,6 +169,11 @@ function ir(n,silencioso){paso=Math.max(0,Math.min(PASOS.length-1,n));render();w
 function desdeRuta(){let h=sinTilde(decodeURIComponent(location.hash.slice(1)));h=ALIAS[h]||h;const i=PASOS.findIndex(p=>p.id===h);if(i<0)return false;ir(i,true);return true;}
 $('volver').onclick=()=>ir(paso-1);$('siguiente').onclick=()=>ir(paso+1);
 $('archivo').onchange=async()=>{const f=$('archivo').files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.kind!=='adaptaris-cuaderno-simple')throw Error();for(const k of CAMPOS)if(typeof d[k]==='string')state[k]=d[k].slice(0,3000);guardar();ir(PASOS.length-1);}catch(e){$('saved').textContent='Copia no válida';}finally{$('archivo').value='';}};
+/* alpha 30/11/2026: si se abre otro enlace del chat en otra pestaña, ninguna pisa lo escrito en la otra */
+function releer(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d||d.kind!=='adaptaris-cuaderno-simple')return;let cambio=false;for(const k of CAMPOS)if(typeof d[k]==='string'&&d[k]!==state[k]){state[k]=d[k].slice(0,3000);cambio=true;}if(cambio)render();}catch(e){}}
+window.addEventListener('storage',e=>{if(e.key===KEY)releer();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)releer();});
+window.addEventListener('pageshow',releer);
 window.addEventListener('hashchange',desdeRuta);
 if(!desdeRuta())ir(0,true);
 </script>

@@ -203,6 +203,6 @@ No se promete una devolución personalizada. La grabación se agrega solo si se 
 
 **Reel o anuncio:** ¿Qué disfrutás, qué sabés hacer y qué aporte querés construir? En el taller Marketing Digital 2027 vas a explorar tu propósito con un IKIGAI interactivo sobre tus propias respuestas y te vas a llevar un mapa editable con una primera acción para explorar. Además, vamos a mostrar cómo se construye esa misma herramienta con IA. Taller práctico de 2 horas: miércoles 2 de diciembre, a las 10:00, con OSDEPYM. Inscripción: https://zoom.us/meeting/register/FRNFnmIXRlOTp5OYJ5Lssg · @emilianocobe
 
-**Moderadora:** «Abrí el enlace del IKIGAI que compartimos. Escribí una idea por dimensión, elegí tus prioridades y seguí hasta Dirección y acción. Podés dejar pendientes. Al final descargá una copia recuperable y abrí tu informe para comprobar que lo guardaste. No hace falta compartir tus respuestas en el chat». Compartir solo el enlace con acceso de asistentes comprobado.
+**Chat:** «Abrí el enlace del IKIGAI que compartimos. Son diez preguntas cortas, una por pantalla. Podés dejar pendientes. Al final descargá tu mapa como imagen y guardá la copia para seguir editando. No hace falta compartir tus respuestas en el chat». Compartir solo el enlace con acceso de asistentes comprobado.
 
 **Seguimiento:** «Conservá tu mapa y volvé a él en la fecha que elegiste. ¿Qué aprendiste de la acción que anotaste? El programa gratuito EDE te espera en su comunidad para seguir construyendo tu proyecto para 2027».
